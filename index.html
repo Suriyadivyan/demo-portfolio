@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Suriyadivyan A — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* ---------------- VARIABLES & RESET ---------------- */
+    :root{
+      --bg-0: #071029;      /* page background */
+      --bg-1: linear-gradient(135deg,#071029 0%, #0b1220 45%, #071b2e 100%);
+      --card: rgba(255,255,255,0.04);
+      --muted: #94a3b8;
+      --accent: #60a5fa;
+      --primary: #2563eb;
+      --glass: rgba(255,255,255,0.03);
+      --glass-2: rgba(255,255,255,0.02);
+      --radius: 14px;
+      color-scheme: dark;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0;font-family:'Poppins',sans-serif}
+    html,body,#app{height:100%}
+    a{text-decoration:none;color:inherit}
+    ul{list-style:none}
+
+    body{
+      background:var(--bg-1);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      overflow-x:hidden;
+    }
+
+    .container{max-width:1100px;margin:0 auto;padding:0 20px}
+
+    /* ---------------- HEADER ---------------- */
+    header{position:fixed;left:0;right:0;top:0;padding:12px 0;z-index:999;backdrop-filter:blur(8px);background:linear-gradient(180deg, rgba(7,16,41,0.55), rgba(7,16,41,0.25));border-bottom:1px solid rgba(255,255,255,0.03);transition:all .28s}
+    header.shrink{padding:8px 0;box-shadow:0 6px 20px rgba(2,6,23,.6)}
+
+    nav{display:flex;align-items:center;justify-content:space-between}
+    .logo{font-weight:700;color:var(--accent);letter-spacing:0.4px}
+
+    .nav-links{display:flex;gap:20px;align-items:center}
+    .nav-links a{padding:8px 12px;border-radius:10px;color:var(--muted);font-weight:600;transition:all .22s}
+    .nav-links a:hover{color:#fff;background:rgba(255,255,255,0.03);transform:translateY(-2px)}
+
+    /* hamburger */
+    .hamburger{display:none;width:42px;height:42px;border-radius:10px;align-items:center;justify-content:center;background:var(--glass);cursor:pointer}
+    .hamburger i{font-size:1.05rem;color:var(--muted)}
+
+    /* ---------------- HERO ---------------- */
+    .hero{min-height:82vh;display:grid;place-items:center;padding-top:70px}
+    /* changed to single column after removing avatar */
+    .hero-inner{display:grid;grid-template-columns:1fr;gap:40px;align-items:center;width:100%}
+
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:36px;border-radius:var(--radius);border:1px solid rgba(255,255,255,0.03);box-shadow:0 12px 50px rgba(2,6,23,.6);backdrop-filter:blur(6px)}
+
+    .intro-sub{color:var(--muted);font-weight:600;margin-bottom:8px}
+    h1{font-size:2.6rem;line-height:1;margin-bottom:6px;background:linear-gradient(90deg,var(--accent),var(--primary));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .typed{color:var(--muted);font-weight:600}
+    p.lead{color:var(--muted);max-width:68ch;margin-top:14px}
+
+    .cta{margin-top:20px;display:flex;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:10px;background:transparent;border:1.5px solid rgba(255,255,255,0.06);color:var(--muted);font-weight:600;cursor:pointer;transition:all .22s}
+    .btn.primary{background:linear-gradient(90deg,var(--primary),var(--accent));border:none;color:#fff;box-shadow:0 8px 30px rgba(37,99,235,0.12)}
+    .btn:hover{transform:translateY(-4px)}
+
+    /* avatar-related styles left intact in case needed elsewhere */
+    .avatar-card{display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px;border-radius:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03)}
+    .avatar{width:140px;height:140px;border-radius:50%;overflow:hidden;border:4px solid rgba(255,255,255,0.04);display:grid;place-items:center;background:linear-gradient(180deg,#0b1b33,#092a4b)}
+    .avatar img{width:100%;height:100%;object-fit:cover}
+    .role{color:var(--muted);font-weight:600}
+
+    /* floating subtle ornaments */
+    .orb{position:absolute;right:-80px;top:20vh;width:300px;height:300px;border-radius:50%;filter:blur(40px);opacity:.08;background:radial-gradient(circle at 30% 30%, #60a5fa, transparent 30%)}
+
+    /* ---------------- SECTIONS ---------------- */
+    section{padding:72px 0}
+    .section-title{font-size:1.8rem;text-align:center;margin-bottom:28px;position:relative}
+    .section-sub{max-width:900px;margin:0 auto;color:var(--muted);text-align:center}
+
+    /* ABOUT + SKILLS */
+    .about-grid{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:start}
+    .card{background:var(--card);padding:22px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .edu-item{margin-bottom:16px;color:var(--muted)}
+
+    .skills-wrap{display:flex;flex-wrap:wrap;gap:10px}
+    .skill{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,0.03);font-weight:600;color:var(--muted)}
+
+    /* PROJECTS */
+    .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+    .project{padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03);transition:transform .35s,box-shadow .35s}
+    .project:hover{transform:translateY(-10px);box-shadow:0 30px 60px rgba(2,6,23,.6);border-color:var(--primary)}
+    .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .tag{font-size:.78rem;padding:6px 10px;border-radius:999px;background:rgba(37,99,235,0.12);color:var(--accent);font-weight:600}
+
+    /* EXPERIENCE timeline simplified */
+    .timeline{border-left:3px solid rgba(255,255,255,0.03);padding-left:18px}
+    .time-item{margin-bottom:22px}
+    .time-item h4{color:var(--accent);margin-bottom:6px}
+
+    /* CONTACT */
+    footer{padding:36px 0;text-align:center;color:var(--muted)}
+    .socials{display:flex;gap:12px;justify-content:center;margin-top:12px}
+    .socials a{width:46px;height:46px;border-radius:10px;display:grid;place-items:center;background:var(--glass);color:var(--muted);transition:all .18s}
+    .socials a:hover{transform:translateY(-6px);background:linear-gradient(90deg,var(--primary),var(--accent));color:#fff}
+
+    /* reveal animation (reusable) */
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.2,1)}
+    .reveal.show{opacity:1;transform:none}
+
+    /* responsive */
+    @media (max-width:980px){
+      /* hero is already single column; keep behaviour consistent */
+      .about-grid{grid-template-columns:1fr}
+    }
+    @media (max-width:720px){
+      .hero-inner{grid-template-columns:1fr;gap:18px}
+      .nav-links{display:none}
+      .hamburger{display:flex}
+      .hero{padding-top:86px}
+    }
+  </style>
+</head>
+<body>
+  <header id="site-header">
+    <div class="container">
+      <nav>
+        <div class="logo">SURIYADIVYAN.</div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="nav-links" id="nav-links">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+          </div>
+          <button class="hamburger" id="menuBtn" aria-label="Toggle menu"><i class="fas fa-bars"></i></button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-card reveal" id="heroCard">
+          <div class="intro-sub">Hello — I'm</div>
+          <h1>Suriyadivyan A</h1>
+          <div class="typed" id="typed">Web Developer • MERN • UI/UX</div>
+
+          <p class="lead">I build clean, maintainable web apps and intuitive user interfaces. Currently focused on React, Node and full-stack project delivery with attention to performance and accessibility.</p>
+
+          <div class="cta">
+            <a class="btn primary" href="https://github.com/Suriyadivyan" target="_blank" rel="noopener"> <i class="fab fa-github"></i> View GitHub</a>
+            <a class="btn" href="https://linkedin.com/in/suriyadivyan04" target="_blank" rel="noopener"> <i class="fab fa-linkedin"></i> LinkedIn</a>
+            <a class="btn" href="#projects"> <i class="fas fa-briefcase"></i> See Projects</a>
+          </div>
+        </div>
+
+        <div class="orb" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title reveal">About Me</h2>
+        <p class="section-sub reveal">IT graduate with practical experience in mobile & web application development. Comfortable across the MERN stack, Android Studio, and UI/UX tooling. Looking for roles where I can ship features end-to-end.</p>
+
+        <div style="height:18px"></div>
+
+        <div class="about-grid">
+          <!-- PROFILE CARD REMOVED -->
+
+          <div class="card reveal">
+            <h3 style="margin-bottom:10px">Education & Certifications</h3>
+            <div class="edu-item">
+              <strong>B.Tech — Information Technology</strong>
+              <div class="edu-item" style="color:var(--muted)">Erode Sengunthar Engineering College — 2021–2025</div>
+              <div style="margin-top:6px;color:var(--muted)">CGPA: 7.46</div>
+            </div>
+
+            <div style="margin-top:12px">
+              <strong style="display:block;margin-bottom:6px;color:var(--muted)">Certifications</strong>
+              <ul style="color:var(--muted);margin-left:20px">
+                <li>Microcontroller Programming — IIT Madras</li>
+                <li>Basics of Java — Infosys Springboard</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" style="background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent)">
+      <div class="container">
+        <h2 class="section-title reveal">Technical Skills</h2>
+        <div class="skills-wrap reveal">
+          <span class="skill">Core Java (OOPS)</span>
+          <span class="skill">Oracle SQL</span>
+          <span class="skill">Node.js</span>
+          <span class="skill">HTML5 & CSS3</span>
+          <span class="skill">JavaScript</span>
+          <span class="skill">React / MERN</span>
+          <span class="skill">Android Studio</span>
+          <span class="skill">UI/UX Design</span>
+          <span class="skill">Video Editing</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <h2 class="section-title reveal">Projects</h2>
+        <div class="projects reveal">
+
+          <article class="project">
+            <h3>Healthlink Pro</h3>
+            <p style="color:var(--muted);margin-top:8px">MERN-based doctor-patient management platform that streamlines admin workflows and enables seamless practitioner communication.</p>
+            <div class="tags">
+              <span class="tag">MongoDB</span>
+              <span class="tag">Express</span>
+              <span class="tag">React</span>
+              <span class="tag">Node</span>
+            </div>
+          </article>
+
+          <article class="project">
+            <h3>Spicy Time — UI/UX</h3>
+            <p style="color:var(--muted);margin-top:8px">Food delivery UI/UX design focusing on fast flows and minimal friction to reach checkout.</p>
+            <div class="tags"><span class="tag">Figma</span><span class="tag">Prototyping</span></div>
+          </article>
+
+          <article class="project">
+            <h3>W-FI Wave</h3>
+            <p style="color:var(--muted);margin-top:8px">Selected for Smart India Hackathon 2023 — an innovative college hackathon project focused on connectivity solutions.</p>
+            <div class="tags"><span class="tag">Hackathon</span><span class="tag">SIH 2023</span></div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <h2 class="section-title reveal">Experience</h2>
+        <div class="timeline reveal">
+          <div class="time-item">
+            <h4>Application Developer Trainee — NSIC, Chennai</h4>
+            <div style="color:var(--muted)">July 2023</div>
+            <ul style="margin-top:10px;color:var(--muted);margin-left:18px">
+              <li>Developed Android apps using Android Studio and SDK.</li>
+              <li>Deployed apps for real-time use and performed debugging and production fixes.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title reveal">Let's Connect</h2>
+        <p class="section-sub reveal">Open to opportunities in Web & Software Development. Available for internships and entry-level roles.</p>
+
+        <div class="socials reveal">
+          <a href="mailto:divyanssuriya@gmail.com" aria-label="email"><i class="fas fa-envelope"></i></a>
+          <a href="https://linkedin.com/in/suriyadivyan04" target="_blank" rel="noopener" aria-label="linkedin"><i class="fab fa-linkedin"></i></a>
+          <a href="https://github.com/Suriyadivyan" target="_blank" rel="noopener" aria-label="github"><i class="fab fa-github"></i></a>
+          <a href="tel:+919965622281" aria-label="phone"><i class="fas fa-phone"></i></a>
+        </div>
+
+        <p style="margin-top:22px;color:var(--muted);font-size:.85rem">&copy; 2025 Suriyadivyan A. All rights reserved.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ===== Utility: reveal on scroll =====
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('show'); });
+    },{threshold:0.12});
+    reveals.forEach(r=>io.observe(r));
+
+    // ===== typed effect (minimal, no lib) =====
+    const typedEl = document.getElementById('typed');
+    const words = ['Web Developer','MERN Stack','UI/UX Enthusiast','Problem Solver'];
+    let w=0, ch=0, forward=true;
+    setInterval(()=>{
+      if(forward){
+        ch++;
+        if(ch>words[w].length){ forward=false; setTimeout(()=>{},350); }
+      } else { ch--; if(ch===0){ forward=true; w=(w+1)%words.length } }
+      typedEl.textContent = words[w].slice(0,ch);
+    },110);
+
+    // ===== header shrink on scroll =====
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll',()=>{
+      if(window.scrollY>30) header.classList.add('shrink'); else header.classList.remove('shrink');
+    });
+
+    // ===== mobile menu toggle (simple) =====
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('nav-links');
+    let open=false;
+    menuBtn.addEventListener('click',()=>{
+      open = !open;
+      navLinks.style.display = open ? 'flex' : 'none';
+      menuBtn.querySelector('i').className = open ? 'fas fa-times' : 'fas fa-bars';
+    });
+
+    // ===== smooth scrolling for internal links =====
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        const href = a.getAttribute('href');
+        if(href.length>1){
+          e.preventDefault();
+          document.querySelector(href).scrollIntoView({behavior:'smooth',block:'start'});
+          if(window.innerWidth<720 && open){ navLinks.style.display='none'; menuBtn.querySelector('i').className='fas fa-bars'; open=false }
+        }
+      })
+    });
+
+  </script>
+</body>
+</html>
